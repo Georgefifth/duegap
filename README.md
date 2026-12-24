@@ -32,3 +32,14 @@ Created for the Global FinTech Innovation Challenge 2026. AI coding assistants c
 [Float](https://intercom.help/floatapp/en/articles/3039802-splitting-invoices-bills) informed the split-payment model. [Holdfast](https://holdfast.money/features/cash-flow-forecast) informed the first-shortfall display. The [CFPB cash-flow worksheet](https://files.consumerfinance.gov/f/documents/cfpb_your-money-your-goals_cash_flow_budget_tool_2018-11_ADA.pdf) informed the manual comparison. Mobbin references included [Programa](https://mobbin.com/screens/a6b24872-eb1a-4bf6-a153-3539e8887b90) for pairing amounts with dates and [Bonsai](https://mobbin.com/screens/8069c179-66df-4a4e-929a-589049d899bf) for labelled totals.
 
 Vite bundles JavaScript, Lucide icons, DM Sans and Manrope. Third-party notices are in [public/licenses](public/licenses/). Original code is available under the MIT license.
+
+## Reproduce the browser check
+
+With the development server running, install Chromium for Playwright and pass the URL printed by Vite.
+
+```sh
+npx playwright install chromium
+node scripts/browser/duegap.mjs http://localhost:5173 evidence
+```
+
+The check opens isolated desktop and phone sessions with clipboard permission, changes all example values, reads back the request and saves screenshots and traces.
