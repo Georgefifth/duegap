@@ -1,0 +1,19 @@
+{
+  "name": "duegap",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "test": "node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.2.0",
+    "@fontsource-variable/manrope": "^5.2.0",
+    "lucide": "0.468.0"
+  },
+  "devDependencies": {
+    "vite": "^7.3.8",
+    "prettier": "^3.6.0"
+  }
+}

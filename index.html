@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DueGap · Late invoice calculator</title>
+    <meta
+      name="description"
+      content="Find the smallest early payment that covers bills before a delayed invoice clears."
+    />
+    <link rel="icon" href="data:," />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <strong><i data-lucide="panels-top-left"></i>DueGap</strong
+        ><button id="help">
+          <i data-lucide="circle-help"></i>How it works
+        </button>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <h1>Late invoice calculator</h1>
+          <p>
+            Find the smallest payment you need before your client pays in full.
+          </p>
+        </div>
+        <button id="reset">
+          <i data-lucide="rotate-ccw"></i>Reset example
+        </button>
+      </div>
+      <div class="workspace">
+        <section id="inputs">
+          <h2>
+            <i data-lucide="wallet"></i>Your numbers
+            <small id="mode">Example · USD</small>
+          </h2>
+          <label
+            >Cash available<span class="money"
+              ><input id="cash" inputmode="decimal" value="530" /></span
+          ></label>
+          <div class="pair">
+            <label
+              >Unpaid invoice<span class="money"
+                ><input id="invoice" inputmode="decimal" value="1200" /></span
+            ></label>
+            <label
+              >Expected payment<input
+                id="settlement"
+                type="date"
+                value="2027-01-14"
+            /></label>
+          </div>
+          <hr />
+          <h2><i data-lucide="calendar-days"></i>Upcoming bills</h2>
+          <div class="headings">
+            <span>Bill</span><span>Amount</span><span>Due date</span>
+          </div>
+          <div id="list"></div>
+          <button id="add"><i data-lucide="plus"></i>Add bill</button>
+          <a class="jump" href="#answer">View result ↑</a>
+          <p id="error" role="alert"></p>
+        </section>
+        <section id="answer" tabindex="-1">
+          <div id="result" aria-live="polite"></div>
+          <button id="request">
+            Draft payment request<i data-lucide="arrow-up-right"></i>
+          </button>
+          <a href="#inputs">Edit numbers ↓</a>
+        </section>
+        <section id="ledger">
+          <h2><i data-lucide="list-checks"></i>Balance after each bill</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Bill</th>
+                <th>Without split</th>
+                <th>With split</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <p id="closing"></p>
+        </section>
+      </div>
+      <footer>
+        <span
+          ><i data-lucide="lock-keyhole"></i> Calculated in this tab. Refresh to
+          clear edits.</span
+        ><span>Planning estimate · Payments clear before same-day bills.</span>
+      </footer>
+    </main>
+    <template
+      ><div class="bill">
+        <input placeholder="Bill name" maxlength="40" />
+        <span class="money"><input inputmode="decimal" placeholder="0" /></span>
+        <input type="date" />
+        <button><i data-lucide="x"></i></button></div
+    ></template>
+    <dialog aria-labelledby="title">
+      <h2 id="title"></h2>
+      <button id="close" aria-label="Close"><i data-lucide="x"></i></button>
+      <div id="instructions">
+        <p>
+          Enter what you can spend now and the unpaid amount of one invoice. Add
+          bills due by the expected payment day.
+        </p>
+        <p>
+          The first bill you can’t cover sets the deadline. The deepest
+          shortfall before settlement sets the amount. Both payments must clear
+          before that day’s bills.
+        </p>
+        <p>
+          This USD estimate includes only the bills you enter. It assumes no
+          other spending, income or fees. Confirm clearing times with your
+          client.
+        </p>
+      </div>
+      <div id="draft">
+        <label
+          >Review and edit before sending<textarea rows="6"></textarea></label
+        ><button id="copy">Copy request</button>
+        <p role="status" id="status"></p>
+      </div>
+    </dialog>
+  </body>
+</html>
